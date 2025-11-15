@@ -1,5 +1,7 @@
 package com.costCalculation;
 
+import java.time.LocalDateTime;
+
 public class HourlyCostCalculationStrategy implements CostCalculationStrategy {
     private  static HourlyCostCalculationStrategy obj;
     private HourlyCostCalculationStrategy(){}
@@ -11,9 +13,10 @@ public class HourlyCostCalculationStrategy implements CostCalculationStrategy {
         return obj;
     }
     @Override
-    public Double totalCost(Double price)
+    public Double totalCost(Double price,LocalDateTime entryTime)
     {
-        return price*(.6);
+        long hoursPassed = java.time.Duration.between(entryTime, LocalDateTime.now()).toHours();
+        return price*(.6)*hoursPassed;
     }
 
 }

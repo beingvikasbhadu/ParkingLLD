@@ -1,5 +1,8 @@
 package com.costCalculation;
 
+import java.time.Duration;
+import java.time.LocalDateTime;
+
 public class MinuteCostCalculationStrategy implements CostCalculationStrategy {
     private  static MinuteCostCalculationStrategy obj;
     private MinuteCostCalculationStrategy(){}
@@ -11,7 +14,8 @@ public class MinuteCostCalculationStrategy implements CostCalculationStrategy {
         return obj;
     }
     @Override
-    public Double totalCost(Double price) {
-        return price*(0.0133);
+    public Double totalCost(Double price, LocalDateTime entryTime) {
+        long minutes = Duration.between(entryTime ,LocalDateTime.now()).toMinutes() % 60;
+        return price*(0.00133)*minutes;
     }
 }

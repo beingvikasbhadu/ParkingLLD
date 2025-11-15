@@ -1,13 +1,15 @@
 package com.parkingspot;
 import com.coordinate.Coordinate;
+import com.vehicle.VehicleType;
+
 public class ParkingSpotFactory {
-    public ParkingSpot getParkingSpot(String input, Coordinate coordinate)
+    public ParkingSpot getParkingSpot(VehicleType input, Coordinate coordinate)
     {
         switch(input)
         {
-            case "TwoWheeler":
+            case TWOWHEELER:
                 return new TwoWheelerParkingSpot(coordinate);
-            case "FourWheeler":
+            case FOURWHEELER:
                 return new FourWheelerParkingSpot(coordinate);
             default:
                 return null;

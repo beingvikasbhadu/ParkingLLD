@@ -34,10 +34,10 @@ public class Entry {
             return ParkingSpotManagerFactory.getManager(vehicle.getType()).findDefaultParkingSpot();
 
     }
-    public void acquireParkingSpot(ParkingSpot parkingSpot, Vehicle vehicle)
-    {
-        parkingSpot.acquire(vehicle);
-    }
+    //public void acquireParkingSpot(ParkingSpot parkingSpot, Vehicle vehicle)
+//    {
+//        parkingSpot.acquire(vehicle);
+//    }
 
     public Ticket generateTicket(Vehicle vehicle, ParkingSpot parkingSpot, CostStrategy costStrategy)
     {

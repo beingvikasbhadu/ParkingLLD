@@ -40,7 +40,7 @@ public class Exit {
         CostStrategy costStrategy=ticket.getCostStrategy();
         Double price=ticket.getParkingSpot().getPrice();
 
-        return CostCalculationStrategyFactory.getStrategy(costStrategy).totalCost(price);
+        return CostCalculationStrategyFactory.getStrategy(costStrategy).totalCost(price,ticket.getEntryTime());
     }
 
 }

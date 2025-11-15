@@ -46,6 +46,7 @@ public class ParkingManager {
         ParkingSpot parkingSpot= entry.findDefaultParkingSpot(vehicle);
         if(parkingSpot!=null)
         {
+            parkingSpot.acquire(vehicle);
             return entry.generateTicket(vehicle,parkingSpot,costStrategy);
         }
         else
